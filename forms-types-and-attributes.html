@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Form types en attributen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Form types en attributen</h1>
+
+<h2>1. Waarom heeft elke input een label nodig?</h2>
+<p><strong>Antwoord:</strong> Een label vertelt wat het veld is. Een schermlezer leest het voor, en klikken op het label zet de focus in het veld. Een placeholder verdwijnt bij het typen, dus die is geen vervanging.</p>
+
+<h3>Demo: goed label</h3>
+<label for="naam">Naam</label>
+<input id="naam" type="text">
+
+<h3>Demo: alleen placeholder (fout)</h3>
+<input type="text" placeholder="Naam">
+
+<hr>
+
+<h2>2. Wat doe je met type, autocomplete, inputmode en enterkeyhint?</h2>
+<ul>
+  <li><strong>type:</strong> bepaalt de soort invoer en de validatie. <code>email</code> controleert op een @, <code>number</code> accepteert alleen cijfers.</li>
+  <li><strong>autocomplete:</strong> vertelt de browser welk gegeven het is, zodat hij het kan invullen (bijv. <code>email</code>).</li>
+  <li><strong>inputmode:</strong> kiest het mobiele toetsenbord, zonder te valideren (bijv. <code>numeric</code>).</li>
+  <li><strong>enterkeyhint:</strong> bepaalt het label van de Enter-toets op mobiel (bijv. <code>next</code>, <code>done</code>).</li>
+</ul>
+
+<h3>Demo: type email</h3>
+<label for="mail">Email</label>
+<input id="mail" type="email" autocomplete="email">
+
+<h3>Demo: type number</h3>
+<label for="leeftijd">Leeftijd</label>
+<input id="leeftijd" type="number">
+
+<h3>Demo: inputmode numeric</h3>
+<label for="pin">Pincode</label>
+<input id="pin" type="text" inputmode="numeric">
+
+<h3>Demo: enterkeyhint next</h3>
+<label for="volgende">Voornaam</label>
+<input id="volgende" type="text" enterkeyhint="next">
+
+<hr>
+
+<h2>3. Wat doen fieldset en legend?</h2>
+<p><strong>Antwoord:</strong> Een fieldset groepeert velden die bij elkaar horen. De legend is de titel van die groep. Een schermlezer leest de titel voor bij elk veld.</p>
+
+<h3>Demo: radiobuttons in een fieldset</h3>
+<form>
+  <fieldset>
+    <legend>Favoriete taal</legend>
+    <input type="radio" id="html" name="taal" value="html">
+    <label for="html">HTML</label><br>
+    <input type="radio" id="css" name="taal" value="css">
+    <label for="css">CSS</label><br>
+    <input type="radio" id="js" name="taal" value="js">
+    <label for="js">JavaScript</label>
+  </fieldset>
+</form>
+
+<hr>
+
+<h2>4. Wat doen required, maxlength, min, max en step?</h2>
+<ul>
+  <li><strong>required:</strong> het veld moet ingevuld zijn.</li>
+  <li><strong>maxlength:</strong> maximaal aantal tekens.</li>
+  <li><strong>min en max:</strong> de kleinste en grootste waarde.</li>
+  <li><strong>step:</strong> de stap waarin de waarde mag veranderen.</li>
+</ul>
+
+<h3>Demo: validatie</h3>
+<form>
+  <label for="verplicht">Verplicht veld</label>
+  <input id="verplicht" type="text" required><br><br>
+
+  <label for="max5">Maximaal 5 tekens</label>
+  <input id="max5" type="text" maxlength="5"><br><br>
+
+  <label for="leeftijd2">Leeftijd tussen 18 en 65</label>
+  <input id="leeftijd2" type="number" min="18" max="65"><br><br>
+
+  <label for="stap">Veelvoud van 5, vanaf 0</label>
+  <input id="stap" type="number" min="0" step="5" value="0"><br><br>
+
+  <button type="submit">Verstuur</button>
+</form>
+
+<hr>
+
+<h2>5. Input pseudo-classes</h2>
+<p>Een pseudo-class selecteert een veld op zijn toestand. Deze stijlen werken alleen met CSS. In de basisversie staan ze daarom als tekst met een voorbeeldveld erbij.</p>
+<ul>
+  <li><code>:required</code> en <code>:optional</code>: verplichte en optionele velden.</li>
+  <li><code>:placeholder-shown</code>: de placeholder is zichtbaar, dus het veld is leeg.</li>
+  <li><code>:valid</code> en <code>:invalid</code>: geldige en ongeldige waarde.</li>
+  <li><code>:user-invalid</code>: ongeldig, maar pas nadat de gebruiker het veld heeft verlaten.</li>
+  <li><code>:in-range</code> en <code>:out-of-range</code>: waarde binnen of buiten min en max.</li>
+  <li><code>:read-only</code> en <code>:disabled</code>: alleen lezen of uitgeschakeld.</li>
+  <li><code>:checked</code>: een checkbox of radiobutton is aangevinkt.</li>
+  <li><code>:focus-visible</code>: het veld heeft de focus.</li>
+</ul>
+
+<h3>Demo: voorbeeldvelden</h3>
+<input type="text" required placeholder="required">
+<input type="text" placeholder="placeholder-shown">
+<input type="email" required placeholder="valid of invalid">
+<input type="number" min="1" max="10" value="5"> (in-range)
+<input type="text" value="read-only" readonly>
+<input type="text" value="disabled" disabled>
+<label><input type="checkbox"> checked</label>
+<input type="text" placeholder="focus-visible">
+
+</body>
+</html>

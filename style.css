@@ -1,4 +1,3 @@
-/* ---------- Kleuren en instellingen (variabelen) ---------- */
 :root {
   --achtergrond: #f6f3ea;
   --tekst: #040504;
@@ -10,7 +9,6 @@
   --groen: #3d7a3a;
 }
 
-/* ---------- Algemeen ---------- */
 * {
   box-sizing: border-box;
 }
@@ -23,7 +21,6 @@ body {
   background-color: var(--achtergrond);
 }
 
-/* ---------- Koptekst ---------- */
 header {
   text-align: center;
   padding: 3rem 1rem 1rem;
@@ -40,7 +37,7 @@ header h1 {
   opacity: 0.8;
 }
 
-/* ---------- Layout van de notities ---------- */
+
 main {
   display: grid;
   gap: 1.5rem;
@@ -71,7 +68,6 @@ main {
   margin: 0.5rem 0;
 }
 
-/* ---------- Groeifase-labels ---------- */
 .stage {
   display: inline-block;
   font-family: system-ui, sans-serif;
@@ -85,7 +81,6 @@ main {
 .budding   { background: var(--ontluikend); }
 .evergreen { background: var(--groen); }
 
-/* ---------- Links ---------- */
 a {
   color: var(--accent);
   text-decoration: none;
@@ -100,7 +95,6 @@ a:hover {
   font-size: 0.95rem;
 }
 
-/* ---------- Voettekst ---------- */
 footer {
   text-align: center;
   font-size: 0.9rem;
@@ -192,4 +186,18 @@ footer {
     content: "Feedback docent: ";
     font-weight: bold;
   }
+}
+
+/* ---------- Artikel met foto in de hoek ---------- */
+.met-foto {
+  position: relative;
+  padding-left: 6.5rem;
+}
+
+.hoek-foto {
+  position: absolute;
+  top: -0.8rem;
+  left: -0.8rem;
+  width: 6rem;
+  transform: rotate(-8deg);
 }
